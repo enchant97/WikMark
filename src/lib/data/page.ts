@@ -6,55 +6,6 @@ import { doesFileExist, getFullPath, INDEX_PAGE_NAME, isPathIndex } from "./help
 import { PageMetadata, parsePageMetadata } from "../types";
 
 /**
- * Get the child page slugs (relative to parent) for given parent slug.
- *
- * - Expects a full page slug
- * - Performs slug validation
- *
- * @deprecated replace usage with `@lib/data/explore/getPageTree`
- */
-export async function getChildrenBySlug(currentSlug: string): Promise<string[]> {
-  // TODO replace usage with `@lib/data/explore/getPageTree`
-  if (!isValidPageSlugFull(currentSlug, { allowIndex: true })) {
-    throw new AppError(`invalid slug given: '${currentSlug}'`, AppErrorCode.Validation)
-  }
-  const fullPath = getFullPath(currentSlug)
-  const globOptions = {
-    cwd: fullPath,
-    withFileTypes: true,
-  }
-  if (isPathIndex(fullPath)) {
-    globOptions.exclude = [`${INDEX_PAGE_NAME}.md`]
-  }
-  try {
-    const results = new Set<string>()
-    for await (const entry of fs.glob("*", globOptions)) {
-      if (entry.isFile() && path.extname(entry.name) === ".md") {
-        const slug = path.basename(entry.name, ".md")
-        if (isValidPageSlugPart(slug))
-          results.add(slug)
-      } else if (!entry.isFile()) {
-        const slug = path.basename(entry.name)
-        if (isValidPageSlugPart(slug))
-          results.add(slug)
-      }
-    }
-    return results.values().toArray()
-  } catch (err) {
-    if (err.code === "ENOENT") {
-      if (isPathIndex(fullPath) || await doesFileExist(`${fullPath}.md`)) {
-        return []
-      }
-      throw new AppError(
-        `given page slug does not exist: '${currentSlug}'`,
-        AppErrorCode.NotFound,
-        { cause: err })
-    }
-    throw err
-  }
-}
-
-/**
  * Create a new page under given parent slug.
  *
  * - Parent slug will be created if does not exist

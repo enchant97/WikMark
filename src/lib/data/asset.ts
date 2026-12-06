@@ -2,46 +2,7 @@ import path from "node:path";
 import * as fs from "node:fs/promises";
 import { isValidAssetSlugFull, isValidAssetSlugPart, isValidPageSlugFull, } from "@/lib/helpers";
 import { AppError, AppErrorCode } from "@/lib/errors";
-import { doesDirExist, doesFileExist, getFullPath, isPathIndex } from "./helpers";
-
-/**
- * Get asset slugs (relative to parent) for given page slug.
- *
- * - Expects a full page slug
- * - Performs slug validation
- *
- * @deprecated replace usage with `@lib/data/explore/getAssetTree`
- */
-export async function* getPageAssetsBySlug(currentSlug: string): AsyncIterableIterator<string> {
-  // TODO replace usage with `@lib/data/explore/getAssetTree`
-  if (!isValidPageSlugFull(currentSlug, { allowIndex: true })) {
-    throw new AppError(`invalid slug given: '${currentSlug}'`, AppErrorCode.Validation)
-  }
-  const fullPath = getFullPath(currentSlug)
-  try {
-    const results = fs.glob("*", {
-      cwd: fullPath,
-      exclude: ["*.md"],
-      withFileTypes: true
-    })
-    for await (const entry of results) {
-      if (entry.isFile() && isValidAssetSlugPart(entry.name)) {
-        yield entry.name
-      }
-    }
-  } catch (err) {
-    if (err.code === "ENOENT") {
-      if (isPathIndex(fullPath) || await doesFileExist(`${fullPath}.md`)) {
-        return
-      }
-      throw new AppError(
-        `given page slug does not exist: '${currentSlug}'`,
-        AppErrorCode.NotFound,
-        { cause: err })
-    }
-    throw err
-  }
-}
+import { doesDirExist, getFullPath, isPathIndex } from "./helpers";
 
 /**
  * Create a new asset under given parent page slug.

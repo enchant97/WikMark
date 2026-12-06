@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { createPage, deletePage, getPageContentParts, renamePage, writePageContentParts } from "@/lib/data/page"
-import { deleteAsset, getPageAssetsBySlug } from "@/lib/data/asset"
+import { deleteAsset } from "@/lib/data/asset"
 import { AppError, AppErrorCode } from "./errors"
 import { auth } from "./auth"
 import { cookies, headers } from "next/headers"
@@ -13,6 +13,7 @@ import { PageMetadata, parseReaderSettings } from "@/lib/types"
 import { redirect } from "next/navigation"
 import env from "@/env"
 import { isValidPageSlugFull } from "@/lib/helpers"
+import { getAssetTree } from "@/lib/data/explore"
 
 async function isAuthenticated(): Promise<boolean> {
   return (await auth.api.getSession({ headers: await headers() })) !== null
@@ -30,7 +31,7 @@ export async function getRelPageTree(parentSlug: string): Promise<searchDb.PageT
 }
 
 export async function getPageAssets(fullSlug: string): Promise<string[]> {
-  return await Array.fromAsync(getPageAssetsBySlug(fullSlug))
+  return await Array.fromAsync(getAssetTree(fullSlug))
 }
 
 export async function createPageAction(_prevState: unknown, formData: FormData) {
