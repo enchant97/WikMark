@@ -72,6 +72,11 @@ fieldset {
   margin: auto;
 }
 
+.prose img {
+  width: 100%;
+  border-radius: 12px;
+}
+
 .prose pre {
   overflow-x: auto;
   display: block;
