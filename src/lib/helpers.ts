@@ -145,5 +145,14 @@ export async function renderToIndexable(md: string | Buffer<ArrayBuffer>) {
 }
 
 export function makePageTitle(slugParts?: string[], metadata?: PageMetadata): string {
-  return metadata?.title ?? (slugParts?.at(-1) ?? "Home")
+  // TODO replace `metadata` arg with just `title: string`
+  return (metadata?.title ?? (slugParts?.at(-1) ?? "Home")) || slugParts?.at(-1) || ""
+}
+
+export function makePageParentTitle(parentTitle: string, slugParts: string[]): string {
+  if (parentTitle !== "") {
+    return parentTitle
+  }
+  const parentSlug = slugParts.slice(0, -1).at(-1)
+  return parentSlug ?? "Home"
 }

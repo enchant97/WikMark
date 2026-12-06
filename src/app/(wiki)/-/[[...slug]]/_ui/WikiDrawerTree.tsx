@@ -1,5 +1,5 @@
 import NextLink from "@/components/NextLink";
-import { joinSlugParts } from "@/lib/helpers";
+import { joinSlugParts, makePageParentTitle } from "@/lib/helpers";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -7,14 +7,6 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import SubdirectoryArrowLeftIcon from '@mui/icons-material/SubdirectoryArrowLeft';
 import ListItemText from "@mui/material/ListItemText";
 import { type PageTreeEntry } from "@/lib/search/db";
-
-function makeParentTitle(parentTitle: string, slugParts: string[]): string {
-  if (parentTitle !== "") {
-    return parentTitle
-  }
-  const parentSlug = slugParts.slice(0, -1).at(-1)
-  return parentSlug ?? "Home"
-}
 
 interface Props {
   parentTitle: string
@@ -35,7 +27,7 @@ export default function WikiDrawerTree({ parentTitle, relPageTree, slugParts }: 
             href={`/-/${joinSlugParts(slugParts.slice(0, -1))}`}
           >
             <ListItemIcon><SubdirectoryArrowLeftIcon /></ListItemIcon>
-            <ListItemText primary={makeParentTitle(parentTitle, slugParts)} />
+            <ListItemText primary={makePageParentTitle(parentTitle, slugParts)} />
           </ListItemButton>
         </ListItem>
       )}

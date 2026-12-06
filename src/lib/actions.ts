@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createPage, deletePage, getChildrenBySlug, getPageContentParts, renamePage, writePageContentParts } from "@/lib/data/page"
+import { createPage, deletePage, getPageContentParts, renamePage, writePageContentParts } from "@/lib/data/page"
 import { deleteAsset, getPageAssetsBySlug } from "@/lib/data/asset"
 import { AppError, AppErrorCode } from "./errors"
 import { auth } from "./auth"
@@ -27,10 +27,6 @@ export async function getRelPageTree(parentSlug: string): Promise<searchDb.PageT
     throw new AppError(`invalid slug given: '${parentSlug}'`, AppErrorCode.Validation)
   }
   return searchDb.getPageTree(parentSlug)
-}
-
-export async function getRelPageSlugs(parentSlug: string): Promise<string[]> {
-  return await getChildrenBySlug(parentSlug)
 }
 
 export async function getPageAssets(fullSlug: string): Promise<string[]> {
