@@ -18,7 +18,7 @@ export default async function WikiNav({ parentTitle, slugParts, relPageTree }: {
         {relPageTree.map(({ slug, title }) => (
           <li className="link" key={slug}><Link
             href={`/reader/-/${slug}`}
-          >{makePageTitle(slug.split("/"), { title })}</Link></li>
+          >{makePageTitle(title, slug.split("/"))}</Link></li>
         ))}
       </ul>
     </nav>

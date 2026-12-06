@@ -17,7 +17,7 @@ export default async function RenderedPageServer(props: {
   baseUrl: string,
   enablePageTitle: boolean,
 }) {
-  const pageTitle = makePageTitle(props.slugParts, props.metadata)
+  const pageTitle = makePageTitle(props.metadata.title, props.slugParts)
   return (
     <Suspense fallback={<RenderedPageLoading />}>
       {/* hiding the header until content load is a stylistic choice */}

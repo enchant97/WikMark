@@ -12,7 +12,7 @@ export default function RenderedPageClient(props: {
   baseUrl: string,
   enablePageTitle: boolean,
 }) {
-  const pageTitle = makePageTitle(props.slugParts, props.metadata)
+  const pageTitle = makePageTitle(props.metadata.title, props.slugParts)
   const pageSlug = joinSlugParts(props.slugParts)
   const [rendered, setRendered] = useState<string | null>(null)
   useEffect(() => {

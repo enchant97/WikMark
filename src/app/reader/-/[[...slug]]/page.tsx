@@ -15,7 +15,7 @@ export default async function WikiPage(props: PageProps<"/reader/-/[[...slug]]">
   const basePageUrl = `${env.PUBLIC_URL}/reader/${slug}`
   const { content, metadata } = await getPageContentParts(slug)
   const enablePageTitle = env.ENABLE_PAGE_TITLE
-  const pageTitle = makePageTitle(slugParts, metadata)
+  const pageTitle = makePageTitle(metadata.title, slugParts)
   const renderedContent = await renderMarkdown(content, { pageSlug: slug, baseUrl, basePageUrl })
   const relPageTree = await getRelPageTree(slug)
   const settings = await getReaderSettings()
