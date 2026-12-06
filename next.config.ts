@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import "@/env"; // causes validation at build-time
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   transpilePackages: ["@t3-oss/env-nextjs", "@t3-oss/env-core"],
   output: "standalone",
   typescript: {
@@ -10,6 +11,7 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false, // prevents OOM errors on build
   experimental: {
     serverSourceMaps: false, // prevents OOM errors on build
+    agentUpgrade: false,
   },
   outputFileTracingExcludes: {
     // prevents OOM errors on build
