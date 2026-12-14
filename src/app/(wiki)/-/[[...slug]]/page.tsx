@@ -5,6 +5,7 @@ import EditDocument from "@mui/icons-material/EditDocument"
 import NoteAdd from "@mui/icons-material/NoteAdd"
 import PermMedia from "@mui/icons-material/PermMedia"
 import Settings from "@mui/icons-material/Settings"
+import Print from "@mui/icons-material/Print";
 import NextLink from "@/components/NextLink"
 import RenderedPageServer from "./_ui/RenderedPageServer"
 import env from "@/env"
@@ -14,6 +15,7 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import ButtonGroup from '@mui/material/ButtonGroup';
 import { Metadata } from "next"
+import IconButton from "@mui/material/IconButton"
 
 const RenderedPageClient = dynamic(() => import("./_ui/RenderedPageClient"))
 
@@ -35,6 +37,7 @@ export default async function WikiViewPage(props: PageProps<"/-/[[...slug]]">) {
   const authSession = await auth.api.getSession({ headers: await headers() })
   const fullSlug = joinSlugParts(slug)
   const baseUrl = `${env.PUBLIC_URL}/${fullSlug}`
+  const printUrl = `${env.PUBLIC_URL}/print/-/${fullSlug}`
   const pageContentParts = await getPageContentParts(fullSlug)
   const enablePageTitle = env.ENABLE_PAGE_TITLE
 
@@ -49,6 +52,13 @@ export default async function WikiViewPage(props: PageProps<"/-/[[...slug]]">) {
             <ResponsiveButton startIcon={<EditDocument />} LinkComponent={NextLink} href={`/edit/${fullSlug}`}>Edit</ResponsiveButton>
           </ButtonGroup>
         )}
+        <IconButton
+          color="primary"
+          LinkComponent={NextLink}
+          target="_blank"
+          href={printUrl}
+        ><Print fontSize="small" />
+        </IconButton>
       </HeaderMenu>
       {env.ENABLE_CLIENT_RENDERING
         ? <RenderedPageClient slugParts={slug} content={pageContentParts.content} metadata={pageContentParts.metadata} baseUrl={baseUrl} enablePageTitle={enablePageTitle} />
