@@ -11,7 +11,7 @@ const MAX_SQ_TERMS = 8
 const MAX_SQ_TERM_LENGTH = 50
 
 const globalForDb = globalThis
-let __db: Database.Database | null = globalForDb.__search_db ?? null
+let __db: Database.Database | null = globalForDb.__index_db ?? null
 
 process.on("exit", () => {
   closeDb()
@@ -19,12 +19,12 @@ process.on("exit", () => {
 
 function closeDb() {
   if (__db !== null) {
-    console.debug("closing search index db")
+    console.debug("closing index db")
     __db.close()
     __db = null
     if (process.env.NODE_ENV !== "production") {
       // only set for when hot-reload is used
-      globalForDb.__search_db = null
+      globalForDb.__index_db = null
     }
   }
 }
@@ -94,11 +94,11 @@ function getDb() {
   if (__db !== null) {
     return __db
   }
-  __db = new Database(env.SEARCH_DB_PATH)
+  __db = new Database(env.INDEX_DB_PATH)
   __db.pragma("journal_mode = WAL")
   if (process.env.NODE_ENV !== "production") {
     // only set for when hot-reload is used
-    globalForDb.__search_db = __db
+    globalForDb.__index_db = __db
   }
   return __db
 }
@@ -298,7 +298,7 @@ function getIndexDetails(db: Database.Database) {
 
 async function reIndex(db: Database.Database) {
   const updateConfigStmt = db.prepare("INSERT OR REPLACE INTO pages_config(key, value) VALUES (@key, @value)")
-  console.log("rebulding search index")
+  console.log("rebulding index")
   updateConfigStmt.run({ key: "isPending", value: "true" })
   db.exec("DELETE FROM pages")
   const pagePaths = discoverPagePaths()
@@ -340,7 +340,7 @@ export async function rebuildIndex() {
   }
 
   closeDb()
-  await unlink(env.SEARCH_DB_PATH)
+  await unlink(env.INDEX_DB_PATH)
   createTables(getDb())
   await reIndex(getDb())
 }

@@ -1,4 +1,4 @@
-import { getSearchResults } from "@/lib/search/db";
+import { getSearchResults } from "@/lib/index/db";
 import { NextRequest, NextResponse } from "next/server";
 
 const DEFAULT_LIMIT = 12

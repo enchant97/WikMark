@@ -7,8 +7,8 @@ import { AppError, AppErrorCode } from "./errors"
 import { auth } from "./auth"
 import { cookies, headers } from "next/headers"
 import { after } from "next/server"
-import * as indexer from "@/lib/search/indexer"
-import * as searchDb from "@/lib/search/db"
+import * as indexer from "@/lib/index/indexer"
+import * as indexDb from "@/lib/index/db"
 import { PageMetadata, parseReaderSettings } from "@/lib/types"
 import { redirect } from "next/navigation"
 import env from "@/env"
@@ -27,7 +27,7 @@ export async function getRelPageTree(parentSlug: string): Promise<searchDb.PageT
   if (!isValidPageSlugFull(parentSlug, { allowIndex: true })) {
     throw new AppError(`invalid slug given: '${parentSlug}'`, AppErrorCode.Validation)
   }
-  return searchDb.getPageTree(parentSlug)
+  return indexDb.getPageTree(parentSlug)
 }
 
 export async function getPageAssets(fullSlug: string): Promise<string[]> {
@@ -53,7 +53,7 @@ export async function createPageAction(_prevState: unknown, formData: FormData) 
     const fullSlug = await createPage(parentSlug, slug, metadata)
     after(() => {
       const indexedPage = indexer.indexPageFromNew(fullSlug, metadata)
-      searchDb.updateIndexedPage(indexedPage)
+      indexDb.updateIndexedPage(indexedPage)
     })
     return {
       success: true,
@@ -95,9 +95,9 @@ export async function updatePageSettingsAction(_prevState: unknown, formData: Fo
     }
     after(() => {
       if (isRenaming) {
-        searchDb.renameIndexedPage(currentFullSlug, newFullSlug)
+        indexDb.renameIndexedPage(currentFullSlug, newFullSlug)
       }
-      searchDb.updateIndexedPageMetadata(newFullSlug, pageParts.metadata)
+      indexDb.updateIndexedPageMetadata(newFullSlug, pageParts.metadata)
     })
     return {
       success: true,
@@ -116,7 +116,7 @@ export async function deletePageAction(_prevState: unknown, payload: { fullSlug:
     if (!await isAuthenticated()) { throwUnauthorized() }
     await deletePage(payload.fullSlug)
     after(() => {
-      searchDb.deleteIndexedPage(payload.fullSlug)
+      indexDb.deleteIndexedPage(payload.fullSlug)
     })
     return { success: true }
   } catch (err) {
@@ -145,7 +145,7 @@ export async function deleteAssetAction(_prevState: unknown, payload: { fullSlug
 }
 
 export async function getSearchResults(query: string) {
-  return searchDb.getSearchResults(query, 12)
+  return indexDb.getSearchResults(query, 12)
 }
 
 export async function getReaderSettings() {

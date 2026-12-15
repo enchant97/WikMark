@@ -10,9 +10,9 @@ export async function register() {
     const { getMigrations } = await import("better-auth/db/migration")
     const { runMigrations } = await getMigrations(auth.options);
     await runMigrations();
-    // setup search index
-    const searchDb = await import("@/lib/search/db")
-    await searchDb.rebuildIndex()
+    // setup index db
+    const indexDb = await import("@/lib/index/db")
+    await indexDb.rebuildIndex()
     console.log("done startup")
   }
 }

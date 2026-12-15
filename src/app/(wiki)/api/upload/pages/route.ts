@@ -4,8 +4,8 @@ import { AppError, AppErrorCode } from '@/lib/errors'
 import { parsePageMetadata } from '@/lib/types'
 import type { NextRequest } from 'next/server'
 import { after } from "next/server"
-import * as indexer from "@/lib/search/indexer"
-import * as searchDb from "@/lib/search/db"
+import * as indexer from "@/lib/index/indexer"
+import * as indexDb from "@/lib/index/db"
 
 export async function POST(req: NextRequest) {
   const formData = await req.formData()
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     await writePageContentParts(fullSlug, pageContentParts)
     after(async () => {
       const indexedPage = await indexer.indexPageFromParts(fullSlug, pageContentParts)
-      searchDb.updateIndexedPage(indexedPage)
+      indexDb.updateIndexedPage(indexedPage)
     })
     return Response.json({
       success: true,

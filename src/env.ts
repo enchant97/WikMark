@@ -18,7 +18,7 @@ const env = createEnv({
   server: {
     WIKI_PATH: z.coerce.string().refine(isAbsolute, { error: "Expected an absolute path" }),
     DB_PATH: z.coerce.string().refine(isValidSQLitePath, { error: "Expected an absolute path" }),
-    SEARCH_DB_PATH: z.coerce.string().refine(isValidSQLitePath, { error: "Expected an absolute path" }),
+    INDEX_DB_PATH: z.coerce.string().refine(isValidSQLitePath, { error: "Expected an absolute path" }),
     AUTH_SECRET: authSecretSchema,
     META_TITLE: z.string().default("WikMark"),
     META_DESCRIPTION: z.string().default("A WikMark Wiki"),

@@ -3,7 +3,7 @@ import WikiNav from "./_ui/WikiNav";
 import env from "@/env";
 import { getPageContentParts } from "@/lib/data/page";
 import { getReaderSettings, getRelPageTree } from "@/lib/actions";
-import { getPageTitle } from "@/lib/search/db";
+import { getPageTitle } from "@/lib/index/db";
 
 export default async function WikiPage(props: PageProps<"/reader/-/[[...slug]]">) {
   const { slug: slugParts } = await props.params

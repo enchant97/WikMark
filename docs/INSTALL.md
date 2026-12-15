@@ -15,7 +15,7 @@ Application configurations specified as environment variables.
 | PORT | What port to listen on | 8080 |
 | WIKI_PATH | Where the wiki pages/assets are stored | `/opt/wikmark/data/wiki` |
 | DB_PATH | main database filepath | `/opt/wikmark/data/db.sqlite` |
-| SEARCH_DB_PATH | Search index database filepath | `/opt/wikmark/data/search.db.sqlite` |
+| INDEX_DB_PATH | index database filepath | `/opt/wikmark/data/index.db.sqlite` |
 | AUTH_SECRET | The authentication secret, base64 >=32 | |
 | META_TITLE | Wiki title shown in HTML meta | - |
 | META_DESCRIPTION | Wiki description shown in HTML meta | - |

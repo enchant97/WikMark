@@ -1,7 +1,7 @@
 import { joinSlugParts, makePageTitle, renderMarkdown } from "@/lib/helpers";
 import env from "@/env";
 import { getPageContentParts } from "@/lib/data/page";
-import { getPageTitle } from "@/lib/search/db";
+import { getPageTitle } from "@/lib/index/db";
 import PrintBtn from "./_ui/PrintBtn";
 import PrintLoad from "./_ui/PrintLoad";
 

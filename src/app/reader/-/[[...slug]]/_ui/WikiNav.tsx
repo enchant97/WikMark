@@ -1,6 +1,6 @@
 import { getReaderSettings } from "@/lib/actions";
 import { joinSlugParts, makePageParentTitle, makePageTitle } from "@/lib/helpers";
-import { type PageTreeEntry } from "@/lib/search/db";
+import { type PageTreeEntry } from "@/lib/index/db";
 import Link from "next/link";
 
 export default async function WikiNav({ parentTitle, slugParts, relPageTree }: {

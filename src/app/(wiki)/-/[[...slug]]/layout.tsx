@@ -2,7 +2,7 @@ import WikiDrawer from "./_ui/WikiDrawer";
 import { joinSlugParts } from "@/lib/helpers";
 import { getRelPageTree } from "@/lib/actions";
 import Container from '@mui/material/Container';
-import { getPageTitle } from "@/lib/search/db";
+import { getPageTitle } from "@/lib/index/db";
 
 export default async function WikiLayout(props: LayoutProps<"/-/[[...slug]]">) {
   const { slug } = await props.params
