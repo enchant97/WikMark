@@ -4,10 +4,9 @@ import HomeIcon from '@mui/icons-material/Home';
 import Logout from "@mui/icons-material/Logout";
 import Login from "@mui/icons-material/Login";
 import { joinSlugParts } from "@/lib/helpers";
-import { createContext, startTransition, useActionState, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import ResponsiveButton from "@/components/ResponsiveButton";
-import { useRouter } from "next/navigation";
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Divider from '@mui/material/Divider';
 import Link from '@mui/material/Link';
@@ -64,18 +63,8 @@ export function HeaderMenuProvider({
 
 export default function WikiHeader(props: { breadcrumb: string[] }) {
   const { menu } = useHeaderMenu()
-  // TODO better logout system needed (this pulls in a lot of unused data)
-  const router = useRouter()
+  // TODO better check needed, maybe send via server and pass into component (just need true/false)
   const { data: authData } = authClient.useSession()
-  const [_logoutState, dispatchLogout, logoutPending] = useActionState(async () => {
-    return await authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          router.push("/")
-        }
-      },
-    })
-  }, null)
   return (
     <>
       <Breadcrumbs
@@ -111,8 +100,17 @@ export default function WikiHeader(props: { breadcrumb: string[] }) {
       <Stack spacing={1} direction="row" divider={<Divider orientation="vertical" flexItem />}>
         {menu}
         {authData === null
-          ? <ResponsiveButton variant="outlined" startIcon={<Login />} LinkComponent={NextLink} href="/auth/sign-in">Sign-In</ResponsiveButton>
-          : <ResponsiveButton variant="outlined" startIcon={<Logout />} onClick={() => startTransition(dispatchLogout)} loading={logoutPending}>Sign-Out</ResponsiveButton>
+          ? <ResponsiveButton
+            variant="outlined"
+            startIcon={<Login />}
+            LinkComponent={NextLink}
+            href="/auth/sign-in"
+          >Sign-In</ResponsiveButton>
+          : <ResponsiveButton
+            variant="outlined"
+            startIcon={<Logout />}
+            href="/auth/sign-out"
+          >Sign-Out</ResponsiveButton>
         }
       </Stack>
     </>
