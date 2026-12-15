@@ -5,7 +5,6 @@ import Logout from "@mui/icons-material/Logout";
 import Login from "@mui/icons-material/Login";
 import { joinSlugParts } from "@/lib/helpers";
 import { createContext, useContext, useEffect, useState } from "react";
-import { authClient } from "@/lib/auth-client";
 import ResponsiveButton from "@/components/ResponsiveButton";
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Divider from '@mui/material/Divider';
@@ -61,10 +60,11 @@ export function HeaderMenuProvider({
   );
 }
 
-export default function WikiHeader(props: { breadcrumb: string[] }) {
+export default function WikiHeader(props: {
+  breadcrumb: string[],
+  isAuthenticated: boolean,
+}) {
   const { menu } = useHeaderMenu()
-  // TODO better check needed, maybe send via server and pass into component (just need true/false)
-  const { data: authData } = authClient.useSession()
   return (
     <>
       <Breadcrumbs
@@ -99,18 +99,18 @@ export default function WikiHeader(props: { breadcrumb: string[] }) {
       </Breadcrumbs>
       <Stack spacing={1} direction="row" divider={<Divider orientation="vertical" flexItem />}>
         {menu}
-        {authData === null
+        {props.isAuthenticated
           ? <ResponsiveButton
+            variant="outlined"
+            startIcon={<Logout />}
+            href="/auth/sign-out"
+          >Sign-Out</ResponsiveButton>
+          : <ResponsiveButton
             variant="outlined"
             startIcon={<Login />}
             LinkComponent={NextLink}
             href="/auth/sign-in"
           >Sign-In</ResponsiveButton>
-          : <ResponsiveButton
-            variant="outlined"
-            startIcon={<Logout />}
-            href="/auth/sign-out"
-          >Sign-Out</ResponsiveButton>
         }
       </Stack>
     </>

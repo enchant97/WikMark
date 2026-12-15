@@ -21,6 +21,7 @@ interface Props extends PropsWithChildren {
   parentTitle: string
   slugParts: string[]
   relPageTree: Promise<PageTreeEntry[]>
+  isAuthenticated: boolean,
 }
 
 export default function WikiDrawer(props: Props) {
@@ -81,7 +82,7 @@ export default function WikiDrawer(props: Props) {
           >
             <MenuIcon />
           </IconButton>
-          <WikiHeader breadcrumb={props.slugParts} />
+          <WikiHeader breadcrumb={props.slugParts} isAuthenticated={props.isAuthenticated} />
         </Toolbar>
       </Header>
       <Box

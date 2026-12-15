@@ -19,6 +19,16 @@ export const auth = betterAuth({
 })
 
 /**
+ * returns whether the current user is authenticated.
+ */
+export async function isAuthenticated() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  return !!session;
+}
+
+/**
  * @throws {AppError} - User was not authenticated.
  */
 export async function throwIfUnauthorized() {
