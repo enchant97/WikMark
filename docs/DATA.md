@@ -15,3 +15,24 @@ ${WIKI_PATH}/
         amazing-page.md
         another-asset.pdf
 ```
+
+## Frontmatter
+Markdown files can embed metadata into the page. It is expected to be in the YAML format.
+
+Example:
+
+```md
+---
+title: "Amazing Page"
+---
+
+My amazing page
+```
+
+When creating/editing a page a few fields will be set:
+
+- `title`
+- `createdAt`
+- `updatedAt`
+
+Unknown fields will be ignored, however will not get removed from the page.
