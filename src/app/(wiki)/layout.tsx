@@ -7,7 +7,7 @@ import theme from '@/theme';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ModalNavigationProvider } from "@/lib/ModalNavigationContext";
 import env from "@/env";
-import { HeaderMenuProvider } from "@/components/WikiHeader";
+import { HeaderMenuProvider } from "@/components/WikiHeaderContext";
 
 const roboto = Roboto({
   weight: ['300', '400', '500', '700'],

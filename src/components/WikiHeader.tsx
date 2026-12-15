@@ -1,70 +1,20 @@
-"use client";
+"use client" // HACK there is a bundler issue when this is removed, otherwise this does support SSR
 import NextLink from "@/components/NextLink";
 import HomeIcon from '@mui/icons-material/Home';
 import Logout from "@mui/icons-material/Logout";
 import Login from "@mui/icons-material/Login";
 import { joinSlugParts } from "@/lib/helpers";
-import { createContext, useContext, useEffect, useState } from "react";
 import ResponsiveButton from "@/components/ResponsiveButton";
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Divider from '@mui/material/Divider';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-
-interface HeaderMenuContextType {
-  menu: React.ReactNode | null
-  setMenu: (v: React.ReactNode | null) => unknown
-}
-
-const HeaderMenuContext = createContext<HeaderMenuContextType | null>(null)
-
-export function useHeaderMenu() {
-  const context = useContext(HeaderMenuContext);
-  if (!context) {
-    throw new Error(
-      "useHeader must be used within HeaderMenuProvider"
-    );
-  }
-  return context;
-}
-
-export function HeaderMenu({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const { setMenu } = useHeaderMenu();
-
-  useEffect(() => {
-    setMenu(children);
-
-    return () => {
-      setMenu(null);
-    };
-  }, [children, setMenu]);
-
-  return null;
-}
-
-export function HeaderMenuProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const [menu, setMenu] = useState<React.ReactNode>(null);
-
-  return (
-    <HeaderMenuContext.Provider value={{ menu, setMenu }}>
-      {children}
-    </HeaderMenuContext.Provider>
-  );
-}
+import { HeaderMenu } from "@/components/WikiHeaderContext";
 
 export default function WikiHeader(props: {
   breadcrumb: string[],
   isAuthenticated: boolean,
 }) {
-  const { menu } = useHeaderMenu()
   return (
     <>
       <Breadcrumbs
@@ -98,11 +48,12 @@ export default function WikiHeader(props: {
         })}
       </Breadcrumbs>
       <Stack spacing={1} direction="row" divider={<Divider orientation="vertical" flexItem />}>
-        {menu}
+        <HeaderMenu />
         {props.isAuthenticated
           ? <ResponsiveButton
             variant="outlined"
             startIcon={<Logout />}
+            LinkComponent={NextLink}
             href="/auth/sign-out"
           >Sign-Out</ResponsiveButton>
           : <ResponsiveButton

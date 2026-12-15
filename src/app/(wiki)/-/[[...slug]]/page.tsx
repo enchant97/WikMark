@@ -1,6 +1,5 @@
 import { getPageContentParts } from "@/lib/data/page"
 import { joinSlugParts } from "@/lib/helpers"
-import { HeaderMenu } from "@/components/WikiHeader"
 import EditDocument from "@mui/icons-material/EditDocument"
 import NoteAdd from "@mui/icons-material/NoteAdd"
 import PermMedia from "@mui/icons-material/PermMedia"
@@ -16,6 +15,7 @@ import { headers } from "next/headers"
 import ButtonGroup from '@mui/material/ButtonGroup';
 import { Metadata } from "next"
 import IconButton from "@mui/material/IconButton"
+import { SetHeaderMenu } from "@/components/WikiHeaderContext"
 
 const RenderedPageClient = dynamic(() => import("./_ui/RenderedPageClient"))
 
@@ -43,7 +43,7 @@ export default async function WikiViewPage(props: PageProps<"/-/[[...slug]]">) {
 
   return (
     <>
-      <HeaderMenu>
+      <SetHeaderMenu>
         {authSession && (
           <ButtonGroup>
             <ResponsiveButton startIcon={<NoteAdd />} LinkComponent={NextLink} href={`/new/${fullSlug}`}>New</ResponsiveButton>
@@ -59,7 +59,7 @@ export default async function WikiViewPage(props: PageProps<"/-/[[...slug]]">) {
           href={printUrl}
         ><Print fontSize="small" />
         </IconButton>
-      </HeaderMenu>
+      </SetHeaderMenu>
       {env.ENABLE_CLIENT_RENDERING
         ? <RenderedPageClient slugParts={slug} content={pageContentParts.content} metadata={pageContentParts.metadata} baseUrl={baseUrl} enablePageTitle={enablePageTitle} />
         : <RenderedPageServer slugParts={slug} content={pageContentParts.content} metadata={pageContentParts.metadata} baseUrl={baseUrl} enablePageTitle={enablePageTitle} />
