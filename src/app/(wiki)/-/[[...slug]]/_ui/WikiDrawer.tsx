@@ -13,7 +13,7 @@ import SearchButton from './DrawerSearchButton';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Header from '@/components/Header';
-import { type PageTreeEntry } from '@/lib/index/db';
+import { PageTreeEntry } from '@/lib/index/types';
 
 const drawerWidth = 240;
 

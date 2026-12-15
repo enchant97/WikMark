@@ -6,7 +6,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from "@mui/material/ListItemIcon";
 import SubdirectoryArrowLeftIcon from '@mui/icons-material/SubdirectoryArrowLeft';
 import ListItemText from "@mui/material/ListItemText";
-import { type PageTreeEntry } from "@/lib/index/db";
+import { PageTreeEntry } from "@/lib/index/types";
 
 interface Props {
   parentTitle: string

@@ -5,23 +5,13 @@ import { isValidPageSlugPart, renderToIndexable, extractFrontmatter } from "@/li
 import { PageContentParts } from "@/lib/data/page";
 import { PageMetadata, parsePageMetadata } from "@/lib/types";
 import { Dirent } from "node:fs";
-
-export interface IndexedPage {
-  slug: string
-  title: string
-  content: string
-}
+import { DiscoveredPagePath, IndexedPage } from "./types";
 
 function pathToSlug(p: string): string {
   const relPath = path.relative(env.WIKI_PATH, p)
   const parts = relPath.split(path.sep)
   const basename = path.basename(parts.pop()!, ".md")
   return [...parts, (basename === "_index" && parts.length === 0) ? "" : basename].join("/")
-}
-
-export interface DiscoveredPagePath {
-  type: "file" | "dir"
-  path: string
 }
 
 export async function* discoverPagePaths(): AsyncIterableIterator<DiscoveredPagePath> {

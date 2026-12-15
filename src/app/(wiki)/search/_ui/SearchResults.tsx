@@ -1,5 +1,5 @@
 import NextLink from "@/components/NextLink";
-import { SearchResult } from "@/lib/index/db";
+import { SearchResult } from "@/lib/index/types";
 import { use } from "react";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';

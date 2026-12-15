@@ -1,8 +1,9 @@
 import Database from "better-sqlite3"
 import env from "@/env"
-import { DiscoveredPagePath, discoverPagePaths, IndexedPage, indexPageDirPath, indexPageFilePath } from "./indexer"
+import { discoverPagePaths, indexPageDirPath, indexPageFilePath } from "./indexer"
 import { PageMetadata } from "@/lib/types"
 import { unlink } from "node:fs/promises"
+import { DiscoveredPagePath, IndexedPage, MatchSegment, PageTreeEntry, SearchResult } from "./types"
 
 const CURRENT_DB_VERSION = "2"
 
@@ -107,21 +108,6 @@ function escapeLike(s: string) {
   return s.replace(/[\\%_]/g, (c) => '\\' + c)
 }
 
-export interface MatchSegment {
-  type: "text" | "match"
-  /** raw content, not sanitised! */
-  content: string
-}
-
-export interface SearchResult {
-  slug: string
-  title: string
-  /** raw excerpt, not sanitised! */
-  excerpt: string
-  segments: MatchSegment[]
-  rank: number
-}
-
 export function excerptToSegments(excerpt: string) {
   const segments: MatchSegment[] = []
   const re = /\u0001(.*?)\u0002/gs
@@ -191,11 +177,6 @@ export function getPageTitle(slug: string): string | undefined {
   const db = getDb()
   const stmt = db.prepare<unknown[], string>("SELECT title FROM pages WHERE slug = ?")
   return stmt.pluck().get(slug)
-}
-
-export interface PageTreeEntry {
-  slug: string
-  title: string
 }
 
 export function getPageTree(currentSlug: string): PageTreeEntry[] {

@@ -14,6 +14,7 @@ import { redirect } from "next/navigation"
 import env from "@/env"
 import { isValidPageSlugFull } from "@/lib/helpers"
 import { getAssetTree } from "@/lib/data/explore"
+import { PageTreeEntry } from "@/lib/index/types"
 
 async function isAuthenticated(): Promise<boolean> {
   return (await auth.api.getSession({ headers: await headers() })) !== null
@@ -23,7 +24,7 @@ function throwUnauthorized(): never {
   throw new AppError("this action requires an account", AppErrorCode.Unauthorized)
 }
 
-export async function getRelPageTree(parentSlug: string): Promise<searchDb.PageTreeEntry[]> {
+export async function getRelPageTree(parentSlug: string): Promise<PageTreeEntry[]> {
   if (!isValidPageSlugFull(parentSlug, { allowIndex: true })) {
     throw new AppError(`invalid slug given: '${parentSlug}'`, AppErrorCode.Validation)
   }
