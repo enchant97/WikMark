@@ -1,5 +1,5 @@
 "use client";
-import React, { PropsWithChildren, use } from 'react';
+import React, { PropsWithChildren, use, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Drawer from '@mui/material/Drawer';
@@ -17,6 +17,15 @@ import { PageTreeEntry } from '@/lib/index/types';
 
 const drawerWidth = 240;
 
+function saveDrawerIsOpen(isOpen: boolean) {
+  window.sessionStorage.setItem("wikiDrawerIsOpen", JSON.stringify(isOpen))
+}
+
+function loadDrawerIsOpen(): boolean {
+  if (typeof window === "undefined") { return false }
+  return JSON.parse(window.sessionStorage.getItem("wikiDrawerIsOpen") ?? "false") === true
+}
+
 interface Props extends PropsWithChildren {
   parentTitle: string
   slugParts: string[]
@@ -25,9 +34,13 @@ interface Props extends PropsWithChildren {
 }
 
 export default function WikiDrawer(props: Props) {
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [mobileOpen, setMobileOpen] = React.useState(loadDrawerIsOpen());
   const [isClosing, setIsClosing] = React.useState(false);
   const relPageTree = use(props.relPageTree)
+
+  useEffect(() => {
+    saveDrawerIsOpen(mobileOpen)
+  }, [mobileOpen])
 
   const handleDrawerClose = () => {
     setIsClosing(true);
