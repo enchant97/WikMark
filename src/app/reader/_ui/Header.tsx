@@ -7,6 +7,7 @@ export default function Header() {
       <nav>
         <ul>
           <li><Link className="btn" href="/reader/-">Home</Link></li>
+          <li><Link className="btn" href="/reader/search">Search</Link></li>
           <li><Link className="btn" href="/reader/settings">Settings</Link></li>
         </ul>
       </nav>
