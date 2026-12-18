@@ -16,6 +16,10 @@ import ButtonGroup from '@mui/material/ButtonGroup';
 import { Metadata } from "next"
 import IconButton from "@mui/material/IconButton"
 import { SetHeaderMenu } from "@/components/WikiHeaderContext"
+import AssetsList from "./_ui/AssetsList"
+import { Suspense } from "react"
+import PageFooter from "./_ui/PageFooter"
+import Paper from "@mui/material/Paper"
 
 const RenderedPageClient = dynamic(() => import("./_ui/RenderedPageClient"))
 
@@ -40,6 +44,7 @@ export default async function WikiViewPage(props: PageProps<"/-/[[...slug]]">) {
   const printUrl = `${env.PUBLIC_URL}/print/-/${fullSlug}`
   const pageContentParts = await getPageContentParts(fullSlug)
   const enablePageTitle = env.ENABLE_PAGE_TITLE
+  const showAssets = env.ENABLE_SHOW_ASSETS
 
   return (
     <>
@@ -64,6 +69,15 @@ export default async function WikiViewPage(props: PageProps<"/-/[[...slug]]">) {
         ? <RenderedPageClient slugParts={slug} content={pageContentParts.content} metadata={pageContentParts.metadata} baseUrl={baseUrl} enablePageTitle={enablePageTitle} />
         : <RenderedPageServer slugParts={slug} content={pageContentParts.content} metadata={pageContentParts.metadata} baseUrl={baseUrl} enablePageTitle={enablePageTitle} />
       }
+      {showAssets &&
+        <Suspense>
+          <Paper sx={{ paddingInline: 2, paddingBlock: 1 }}>
+            <h2 style={{ margin: 0, marginBottom: "0.25rem" }}>Assets</h2>
+            <AssetsList pageSlug={fullSlug} />
+          </Paper>
+        </Suspense>
+      }
+      <PageFooter metadata={pageContentParts.metadata} />
     </>
   )
 }

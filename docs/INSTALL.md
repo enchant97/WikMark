@@ -22,4 +22,5 @@ Application configurations specified as environment variables.
 | ENABLE_PAGE_TITLE | Whether to show a page title `<h1>` on every wiki page | true |
 | ENABLE_SIGNUP | Allow new user signups | true |
 | ENABLE_CLIENT_RENDERING | Render markdown on client instead of server | false |
+| ENABLE_SHOW_ASSETS | Show/Hide assets list view on page | true |
 | PUBLIC_URL | Where site will be accessed from | |

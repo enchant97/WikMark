@@ -25,6 +25,7 @@ const env = createEnv({
     ENABLE_PAGE_TITLE: z.stringbool().default(true),
     ENABLE_SIGNUP: z.stringbool().default(true),
     ENABLE_CLIENT_RENDERING: z.stringbool().default(false),
+    ENABLE_SHOW_ASSETS: z.stringbool().default(true),
     PUBLIC_URL: z.string().refine(
       (val) => {
         try {

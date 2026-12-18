@@ -3,7 +3,6 @@ import { joinSlugParts, makePageTitle, renderMarkdown } from "@/lib/helpers"
 import { useEffect, useState } from "react"
 import RenderedPageLoading from "./RenderedPageLoading"
 import { PageMetadata } from "@/lib/types";
-import PageFooter from "./PageFooter";
 
 export default function RenderedPageClient(props: {
   slugParts?: string[],
@@ -30,7 +29,6 @@ export default function RenderedPageClient(props: {
         {/* hiding the header until content load is a stylistic choice */}
         {props.enablePageTitle && <h1>{pageTitle}</h1>}
         <div className="wikiProse" dangerouslySetInnerHTML={{ __html: rendered }}></div>
-        <PageFooter metadata={props.metadata} />
       </>
     }
     </>
