@@ -2,7 +2,6 @@
 import { InlineAppErrorAlert, InlineSuccessAlert } from "@/components/InlineAlert"
 import { deletePageAction, updatePageSettingsAction } from "@/lib/actions"
 import { intoPageSlug } from "@/lib/helpers"
-import { useModalNavigation } from "@/lib/ModalNavigationContext"
 import Form from "next/form"
 import { useRouter } from "next/navigation"
 import { startTransition, useActionState, useEffect, useState } from "react"
@@ -17,7 +16,6 @@ import TextField from '@mui/material/TextField';
 
 export default function SettingsPageModal(props: { fullSlug: string, title: string }) {
   const isHomePath = props.fullSlug === ""
-  const { closeAndNavigate } = useModalNavigation()
   const router = useRouter()
   const [open, setOpen] = useState(true)
   const [newFullSlug, setNewFullSlug] = useState(props.fullSlug)
@@ -28,10 +26,10 @@ export default function SettingsPageModal(props: { fullSlug: string, title: stri
   useEffect(() => {
     if (deleteState?.success) {
       setOpen(false)
-      closeAndNavigate(`/-/${props.fullSlug.split("/").slice(0, -1).join("/")}`)
+      router.push(`/-/${props.fullSlug.split("/").slice(0, -1).join("/")}`)
     } else if (updateState?.success && props.fullSlug !== newFullSlug) {
       setOpen(false)
-      closeAndNavigate(`/-/${newFullSlug}`)
+      router.push(`/-/${newFullSlug}`)
     }
   }, [deleteState, updateState])
   const onClose = () => {

@@ -2,7 +2,6 @@
 import { InlineAppErrorAlert } from "@/components/InlineAlert";
 import { createPageAction } from "@/lib/actions";
 import { intoPageSlug, intoPageSlugPart } from "@/lib/helpers";
-import { useModalNavigation } from "@/lib/ModalNavigationContext";
 import Form from 'next/form'
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
@@ -15,7 +14,6 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 
 export default function NewPageModal(props: { parentSlug: string }) {
-  const { closeAndNavigate } = useModalNavigation()
   const router = useRouter()
   const [createState, dispatchCreate, createPending] = useActionState(createPageAction, null)
   const [open, setOpen] = useState(true)
@@ -25,7 +23,7 @@ export default function NewPageModal(props: { parentSlug: string }) {
   useEffect(() => {
     if (createState?.success) {
       setOpen(false)
-      closeAndNavigate(`/-/${createState.fullSlug}`)
+      router.push(`/-/${createState.fullSlug}`)
     }
   }, [createState])
 

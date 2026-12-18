@@ -4,7 +4,6 @@ import { Roboto } from 'next/font/google';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '@/theme';
 import CssBaseline from '@mui/material/CssBaseline';
-import { ModalNavigationProvider } from "@/lib/ModalNavigationContext";
 import env from "@/env";
 
 const roboto = Roboto({
@@ -30,9 +29,7 @@ export default function RootLayout({
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <ThemeProvider theme={theme}>
             <CssBaseline enableColorScheme={true} />
-            <ModalNavigationProvider>
-              {children}
-            </ModalNavigationProvider>
+            {children}
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

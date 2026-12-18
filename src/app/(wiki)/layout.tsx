@@ -5,7 +5,6 @@ import { Roboto } from 'next/font/google';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '@/theme';
 import CssBaseline from '@mui/material/CssBaseline';
-import { ModalNavigationProvider } from "@/lib/ModalNavigationContext";
 import env from "@/env";
 import { HeaderMenuProvider } from "@/components/WikiHeaderContext";
 
@@ -32,11 +31,9 @@ export default function RootLayout({
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <ThemeProvider theme={theme}>
             <CssBaseline enableColorScheme={true} />
-            <ModalNavigationProvider>
-              <HeaderMenuProvider>
-                {children}
-              </HeaderMenuProvider>
-            </ModalNavigationProvider>
+            <HeaderMenuProvider>
+              {children}
+            </HeaderMenuProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
